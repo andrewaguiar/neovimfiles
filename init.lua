@@ -39,56 +39,39 @@ Plug('rust-lang/rust.vim')
 
 vim.fn['plug#end']()
 
-vim.cmd('syntax on')
-vim.cmd('filetype plugin indent on')
 vim.cmd('colorscheme gruvbox')
 
 local opt = vim.opt
 
-opt.hidden = true
 opt.tabstop = 2
 opt.shiftwidth = 2
 opt.expandtab = true
 opt.showmode = false
 opt.guicursor = ""
 opt.wrap = false
-opt.backspace = { "indent", "eol", "start" }
-opt.autoindent = true
 opt.copyindent = true
 opt.number = true
-opt.ruler = true
 opt.shiftround = true
 opt.showmatch = true
 opt.ignorecase = true
 opt.smartcase = true
-opt.smarttab = true
-opt.hlsearch = true
-opt.incsearch = true
-opt.history = 1000
-opt.undolevels = 1000
 opt.wildignore = { "*.swp", "*.bak", "*.pyc", "*.class", "**/tmp/**", "node_modules", "_build" }
 opt.title = true
 opt.visualbell = true
-opt.errorbells = false
 opt.cursorline = true
-opt.backup = false
 opt.swapfile = false
 opt.iskeyword:append("-")
 opt.termguicolors = true
 opt.background = "dark"
 opt.list = true
 opt.listchars = { tab = ">.", trail = ".", extends = "#", nbsp = "." }
-opt.clipboard = "unnamedplus"
 opt.mouse = "a"
-opt.laststatus = 2
-opt.encoding = "UTF-8"
 opt.signcolumn = "yes"
 opt.clipboard = "unnamedplus"
 
 vim.g.mapleader = ","
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_perl_provider = 0
-vim.g.fzf_mru_relative = 1
 vim.env.FZF_DEFAULT_COMMAND = 'ag --hidden --ignore .git --ignore node_modules --ignore *.log -g ""'
 
 vim.g.lightline = {
@@ -122,10 +105,10 @@ vim.g.fzf_colors = {
 vim.keymap.set('n', ';', ':')
 
 -- Disable arrow keys
-vim.keymap.set('', 'Right', '<nop>')
-vim.keymap.set('', 'Left', '<nop>')
-vim.keymap.set('', 'Up', '<nop>')
-vim.keymap.set('', 'Down', '<nop>')
+vim.keymap.set('', '<Right>', '<nop>')
+vim.keymap.set('', '<Left>', '<nop>')
+vim.keymap.set('', '<Up>', '<nop>')
+vim.keymap.set('', '<Down>', '<nop>')
 
 -- Buffer navigation
 vim.keymap.set('n', '<Tab>', ':bnext<CR>')
@@ -204,16 +187,10 @@ vim.api.nvim_create_user_command('RemoveTrailingWhiteSpaces', ':%s/\\s\\+$//e', 
 
 -- StringKeyToSymbol
 vim.cmd([[
-function! StringKeyToSymbol(quote, ...) range
-  if empty(a:quote)
-    let squote = '\''
-  else
-    let squote = '"'
-  endif
-
-  execute a:firstline . ',' . a:lastline . 'norm 0t' . squote . 'lx0t' . squote . 'lx0t=xxxi: '
+function! StringKeyToSymbol() range
+  execute a:firstline . ',' . a:lastline . 'norm 0t"lx0t"lx0t=xxxi: '
 endfunction
-command! -bang -nargs=* -range StringKeyToSymbol <line1>,<line2>call StringKeyToSymbol('<quote>', <f-args>)
+command! -range StringKeyToSymbol <line1>,<line2>call StringKeyToSymbol()
 ]])
 
 -- GFilesOrFiles
