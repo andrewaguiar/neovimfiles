@@ -8,16 +8,16 @@ Personal Neovim config. Everything lives in one file, `init.lua`; there is no bu
 - `autoload/plug.vim`: vendored [vim-plug](https://github.com/junegunn/vim-plug). Don't edit it by hand.
 - `install.sh`: copies `init.lua` and `plug.vim` into `~/.config/nvim`.
 
-## Don't overwrite the live config
+## This checkout can be the live config
 
-`~/.config/nvim` may be its own clone of this repo with newer or uncommitted changes, and `install.sh` overwrites its files without a backup. Only run it when asked, and first check:
+On the author's machine `~/.config/nvim` is a symlink to this repo, so every edit to `init.lua` applies the next time Neovim starts. Run the syntax check below before finishing.
+
+`install.sh` is for machines without the symlink: it overwrites the files in `~/.config/nvim` without a backup. Only run it when asked, and compare first:
 
 ```shell
+ls -ld ~/.config/nvim
 diff init.lua ~/.config/nvim/init.lua
-git -C ~/.config/nvim status -sb
 ```
-
-Editing this checkout doesn't affect the running Neovim unless it is the one at `~/.config/nvim`.
 
 ## Checking a change
 

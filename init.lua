@@ -79,6 +79,15 @@ vim.g.loaded_python3_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.env.FZF_DEFAULT_COMMAND = 'ag --hidden --ignore .git --ignore node_modules --ignore *.log -g ""'
 
+vim.opt.runtimepath:append("/home/andrew/dev/ramos/editors/neovim")
+vim.filetype.add({ extension = { rmo = "ramos" } })
+
+-- GDScript (Godot): vim-polyglot replaces Neovim's file type detection and leaves .gd files without one
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+  pattern = "*.gd",
+  command = "set filetype=gdscript",
+})
+
 vim.g.lightline = {
   colorscheme = 'gruvbox',
   active = {
@@ -175,6 +184,16 @@ autocmd("BufWritePre", {
     if vim.fn.isdirectory(dir) == 0 then
       vim.fn.mkdir(dir, "p")
     end
+  end
+})
+
+local markdown_group = augroup("MarkdownWrap", { clear = true })
+autocmd("FileType", {
+  group = markdown_group,
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
   end
 })
 
