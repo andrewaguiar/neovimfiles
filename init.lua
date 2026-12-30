@@ -181,9 +181,14 @@ autocmd("BufWritePre", {
 vim.cmd[[
 function! s:NERDTreeToggleSmartly() abort
   if exists("g:NERDTree") && g:NERDTree.IsOpen()
+    " The last window can't be closed (nvim .), so open an empty one first
+    if winnr('$') == 1
+      vnew
+    endif
     execute ":NERDTreeClose"
   else
-    if expand('%:p') == ''
+    " NERDTreeFind fails when the buffer is not a file on disk (terminal, :Git, new file)
+    if !filereadable(expand('%:p'))
       execute ":NERDTree"
     else
       execute ":NERDTreeFind"
