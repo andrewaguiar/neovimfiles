@@ -33,6 +33,11 @@ After cloning the repo enter nvim and execute `:PlugInstall`
   - Search files: `ctrl p`
   - Search terms in files: `,a`
   - Search current world: `,w`
+  - Search changed files (git): `,g`
+
+### Working with AI agents
+
+  - Copy a reference to the selected lines (`@path#L10-20`): `,l` in visual mode
 
 ### Replace
 

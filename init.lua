@@ -23,7 +23,12 @@ vim.fn['plug#begin']()
 
 Plug('morhetz/gruvbox')
 Plug('sheerun/vim-polyglot')
-Plug('junegunn/fzf', { ['dir'] = '~/.fzf', ['do'] = './install --all' })
+-- Use the fzf plugin from the system package (pacman) when installed
+if vim.fn.filereadable('/usr/share/vim/vimfiles/plugin/fzf.vim') == 1 then
+  Plug('/usr/share/vim/vimfiles')
+else
+  Plug('junegunn/fzf', { ['dir'] = '~/.fzf', ['do'] = './install --all' })
+end
 Plug('junegunn/fzf.vim')
 Plug('preservim/nerdtree')
 Plug('preservim/nerdcommenter')
@@ -138,6 +143,18 @@ vim.keymap.set('n', '<Leader>9', ':WIPRepo<CR>')
 vim.keymap.set('n', '<Leader>q', ':bd!<CR>')
 vim.keymap.set('n', '<Leader><Leader>', ':NERDTreeToggleSmartly<CR>')
 vim.keymap.set('n', '<Leader>.', ':GFilesOrFiles<CR>')
+vim.keymap.set('n', '<Leader>g', ':GFiles?<CR>')
+
+-- Copy a reference to the selected lines (@path#L10-20)
+vim.keymap.set('x', '<Leader>l', function()
+  local first, last = vim.fn.line('v'), vim.fn.line('.')
+  if first > last then
+    first, last = last, first
+  end
+  local ref = string.format('@%s#L%d-%d', vim.fn.expand('%:.'), first, last)
+  vim.fn.setreg('+', ref)
+  print('Copied ' .. ref)
+end, { desc = 'Copy reference to selected lines' })
 
 -- Resize
 vim.keymap.set('n', '<C-Right>', ':vertical resize +5<CR>')
